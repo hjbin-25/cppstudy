@@ -1,0 +1,4 @@
+add_executable(s4_ch4_value_dangling value_dangling.cpp)
+add_executable(s4_ch4_uptr_stable uptr_stable.cpp)
+add_executable(s4_ch4_erase_shift erase_shift.cpp)
+add_executable(s4_ch4_destroy_order destroy_order.cpp)
