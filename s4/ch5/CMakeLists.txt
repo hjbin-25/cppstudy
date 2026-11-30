@@ -1,0 +1,2 @@
+add_executable(s4_ch5_deque_refs deque_refs.cpp)
+add_executable(s4_ch5_ex5_1_queue_ref ex5_1_queue_ref.cpp)
