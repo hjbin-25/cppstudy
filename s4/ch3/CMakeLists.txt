@@ -1,3 +1,5 @@
 add_executable(s4_ch3_emplace_vs_push emplace_vs_push.cpp)
 add_executable(s4_ch3_erase_in_loop_wrong erase_in_loop_wrong.cpp)
 add_executable(s4_ch3_erase_patterns erase_patterns.cpp)
+add_executable(s4_ch3_ex3_1_lambda_arg ex3_1_lambda_arg.cpp)
+add_executable(s4_ch3_ex3_2_erase_cost ex3_2_erase_cost.cpp)
