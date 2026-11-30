@@ -1,0 +1,5 @@
+add_executable(s4_ch2_capacity_growth capacity_growth.cpp)
+add_executable(s4_ch2_reserve reserve.cpp)
+add_executable(s4_ch2_realloc_move realloc_move.cpp)
+add_executable(s4_ch2_ex2_1_growth ex2_1_growth.cpp)
+add_executable(s4_ch2_ex2_2_noexcept ex2_2_noexcept.cpp)
