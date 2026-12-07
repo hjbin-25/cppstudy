@@ -14,7 +14,7 @@ namespace v3 {
     // 빌리는 것: X
     // 소멸: Connection을 소유한 unique_ptr이 해제될 때
     // 돌려주는 참조·포인터: peer에서 Connection이 살아있으면 유효
-    // 왜 이 컨테이너: FIFO, 앞의 데이터의 순서가 보장됨
+    // 왜 이 컨테이너: FIFO, 앞의 데이터의 순서가 보장됨, pop_front()가 O(1)
     class Connection {
     public:
         Connection(const char* path, std::string peer, std::size_t max_queued_bytes) :
