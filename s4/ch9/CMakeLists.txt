@@ -1,0 +1,5 @@
+add_executable(s4_ch9_test_v3 test_v3.cpp)
+add_executable(s4_ch9_break_erase_loop break_erase_loop.cpp)
+add_executable(s4_ch9_break_realloc_ref break_realloc_ref.cpp)
+add_executable(s4_ch9_break_operator_bracket break_operator_bracket.cpp)
+add_executable(s4_ch9_break_fd_reuse break_fd_reuse.cpp)
