@@ -9,4 +9,4 @@ s1/**
 !s1/**/
 !s1/**/*.cpp
 !s1/**/*.h
-!s1/CMakeLists.txt
+!s1/**/CMakeLists.txt

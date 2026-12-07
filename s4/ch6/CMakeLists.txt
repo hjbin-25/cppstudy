@@ -1,0 +1,5 @@
+add_executable(s4_ch6_operator_bracket operator_bracket.cpp)
+add_executable(s4_ch6_map_api map_api.cpp)
+add_executable(s4_ch6_rehash_refs rehash_refs.cpp)
+add_executable(s4_ch6_erase_while_iter erase_while_iter.cpp)
+add_executable(s4_ch6_ex6_1_conn_map ex6_1_conn_map.cpp)

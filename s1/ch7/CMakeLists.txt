@@ -1,0 +1,4 @@
+add_executable(s1_ch7_ex7_1_wrong_assign ex7_1_wrong_assign.cpp)
+add_executable(s1_ch7_ex7_2_fixed_assign ex7_2_fixed_assign.cpp)
+add_executable(s1_ch7_ex7_3_exception_wrong ex7_3_exception_wrong.cpp)
+add_executable(s1_ch7_ex7_3_exception_swap ex7_3_exception_swap.cpp)
