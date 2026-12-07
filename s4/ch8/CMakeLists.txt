@@ -1,0 +1,4 @@
+add_executable(s4_ch8_const_shallow const_shallow.cpp)
+add_executable(s4_ch8_string_view_dangling string_view_dangling.cpp)
+add_executable(s4_ch8_range_for_modify range_for_modify.cpp)
+add_executable(s4_ch8_ex8_1_view_vector ex8_1_view_vector.cpp)
