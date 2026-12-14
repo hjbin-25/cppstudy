@@ -1,0 +1,6 @@
+add_executable(s5_ch2_char_sign char_sign.cpp)
+add_executable(s5_ch2_promotion promotion.cpp)
+add_executable(s5_ch2_narrowing_silent narrowing_silent.cpp)
+add_executable(s5_ch2_sign_compare_warn sign_compare_warn.cpp)
+add_executable(s5_ch2_safe_compare safe_compare.cpp)
+add_executable(s5_ch2_byte_ops byte_ops.cpp)
