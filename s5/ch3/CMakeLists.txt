@@ -1,0 +1,4 @@
+add_executable(s5_ch3_object_bytes object_bytes.cpp)
+add_executable(s5_ch3_float_bits float_bits.cpp)
+add_executable(s5_ch3_aliasing_wrong aliasing_wrong.cpp)
+add_executable(s5_ch3_unaligned_wrong unaligned_wrong.cpp)
