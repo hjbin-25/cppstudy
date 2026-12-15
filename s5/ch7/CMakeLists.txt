@@ -1,2 +1,4 @@
 add_executable(s5_ch7_vector_n_vs_reserve vector_n_vs_reserve.cpp)
 add_executable(s5_ch7_optional_basics optional_basics.cpp)
+add_executable(s5_ch7_ex7_1_writer ex7_1_writer.cpp)
+add_executable(s5_ch7_ex7_2_reader ex7_2_reader.cpp)
