@@ -11,8 +11,13 @@
 #include <span>
 #include <string>
 
-// data_가 가리키는 버퍼는 data_가 사라지기 전까지는 모조건 살아있어야함
-// data_는 ByteWriter의 std::vector<std::byte>를 빌리는 걸로 보임
+// 소유: X
+// 빌리는 것: 파라미터로 받은 데이터를 span으로 빌려씀
+// 소멸: 유효성을 떠나서 ByteReader가 소멸시 필드가 전부 따라 소멸됨
+// 돌려주는 참조·span: span이 참조하는 데이터가 소멸되거나, 재할당 되는 등의 구조적 문제가 있지 않아야 유효함
+//      해당 자료의 변경 사항을 실시간으로 추적하지는 못함
+// 실패: 읽으려 하는 byte 보다 남은 byte가 더 적을 경우 실패함
+// 왜: 읽기용이기 때문에 span의 내부가 const로 구성됨, span으로 불필요한 복사·이동을 없앰
 class ByteReader {
 public:
     explicit ByteReader(std::span<const std::byte> data) : data_(data) {}

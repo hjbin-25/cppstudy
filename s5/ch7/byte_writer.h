@@ -11,7 +11,6 @@
 #include <vector>
 #include <utility>
 
-// 주석클래스 위에 소유 / 빌리는 것 / 소멸 / 돌려주는 span의 유효 기간 / 왜 이 타입을 적는다 (9.3 단계 1의 형식)
 // std::vector<std::type> buf_ 소유
 // 빌리지 않음
 // 소멸하면 buf_도 소멸
