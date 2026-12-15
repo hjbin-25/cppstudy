@@ -1,0 +1,4 @@
+add_executable(s5_ch6_span_basics span_basics.cpp)
+add_executable(s5_ch6_span_realloc_wrong span_realloc_wrong.cpp)
+add_executable(s5_ch6_span_temp_wrong span_temp_wrong.cpp)
+add_executable(s5_ch6_span_stale_size span_stale_size.cpp)
