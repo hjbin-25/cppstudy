@@ -1,3 +1,4 @@
 add_executable(s6_ch3_casts casts.cpp)
 add_executable(s6_ch3_promotion promotion.cpp)
 add_executable(s6_ch3_explicit_demo explicit_demo.cpp)
+add_executable(s6_ch3_ex3_1_pick_cast ex3_1_pick_cast.cpp)
