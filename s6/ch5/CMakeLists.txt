@@ -1,2 +1,3 @@
 add_executable(s6_ch5_fixed_buf fixed_buf.cpp)
 add_executable(s6_ch5_wire_name wire_name.cpp)
+add_executable(s6_ch5_ex5_1_pop ex5_1_pop.cpp)
