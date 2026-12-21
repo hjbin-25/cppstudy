@@ -1,0 +1,4 @@
+add_executable(s6_ch8_strong_id_demo strong_id_demo.cpp)
+add_executable(s6_ch8_handle_demo handle_demo.cpp)
+add_executable(s6_ch8_fd_demo fd_demo.cpp)
+add_executable(s6_ch8_zero_cost zero_cost.cpp)
