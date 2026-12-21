@@ -1,2 +1,3 @@
 add_executable(s6_ch7_traits traits.cpp)
 add_executable(s6_ch7_constrain constrain.cpp)
+add_executable(s6_ch7_ex7_1_count_ones ex7_1_count_ones.cpp)
