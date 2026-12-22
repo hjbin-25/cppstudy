@@ -29,45 +29,22 @@ public:
         return data_.size() - pos_;
     }
 
-    std::optional<std::uint8_t> read_u8() {
-        if (remaining() < 1)
+    template <std::integral T>
+        requires (!std::is_same_v<T, bool>)
+    std::optional<T> read() {
+        constexpr std::size_t n = sizeof(T);
+
+        if (remaining() < n)
             return std::nullopt;
 
-        std::uint8_t v = std::to_integer<std::uint8_t>(data_[pos_]);
-        pos_ += 1;
-        return v;
-    }
+        using U = std::make_unsigned_t<T>;
+        U u = 0;
 
-    std::optional<std::uint16_t> read_u16() {
-        if (remaining() < 2)
-            return std::nullopt;
+        for (std::size_t i = 0; i < n; ++i)
+            u = static_cast<U>((u << 8) | std::to_integer<U>(data_[pos_ + i]));
 
-        std::uint16_t v = static_cast<std::uint16_t>((std::to_integer<std::uint16_t>(data_[pos_]) << 8)
-            | std::to_integer<std::uint16_t>(data_[pos_ + 1]));
-        pos_ += 2;
-        return v;
-    }
-
-    std::optional<std::uint32_t> read_u32() {
-        if (remaining() < 4)
-            return std::nullopt;
-
-        std::uint32_t v= (std::to_integer<std::uint32_t>(data_[pos_]) << 24)
-            | (std::to_integer<std::uint32_t>(data_[pos_ + 1]) << 16)
-            | (std::to_integer<std::uint32_t>(data_[pos_ + 2]) << 8)
-            | std::to_integer<std::uint32_t>(data_[pos_ + 3]);
-        pos_ += 4;
-        return v;
-    }
-
-    std::optional<std::int16_t> read_i16() {
-        if (remaining() < 2)
-            return std::nullopt;
-
-        std::int16_t v = static_cast<std::int16_t>((std::to_integer<std::int16_t>(data_[pos_]) << 8)
-            | std::to_integer<std::int16_t>(data_[pos_ + 1]));
-        pos_ += 2;
-        return v;
+        pos_ += n;
+        return static_cast<T>(u);
     }
 
     std::optional<std::string> read_string() {

@@ -23,24 +23,14 @@ public:
         buf_.reserve(expected_size);
     }
 
-    void write_u8(std::uint8_t u) {
-        buf_.push_back(static_cast<std::byte>(u));
-    }
+    template <std::integral T>
+        requires (!std::is_same_v<T, bool>)
+    void write(T v) {
+        using U = std::make_unsigned_t<T>;
+        U u = static_cast<U>(v);
 
-    void write_u16(std::uint16_t u) {
-        buf_.push_back(static_cast<std::byte>((u >> 8) & 0xff));
-        buf_.push_back(static_cast<std::byte>(u));
-    }
-
-    void write_u32(std::uint32_t u) {
-        buf_.push_back(static_cast<std::byte>((u >> 24) & 0xff));
-        buf_.push_back(static_cast<std::byte>((u >> 16) & 0xff));
-        buf_.push_back(static_cast<std::byte>((u >> 8) & 0xff));
-        buf_.push_back(static_cast<std::byte>(u));
-    }
-
-    void write_i16(std::int16_t i) {
-        write_u16(static_cast<std::uint16_t>(i));
+        for (size_t i = sizeof(U); i > 0; --i)
+            buf_.push_back(static_cast<std::byte>((u >> ((i - 1) * 8)) & 0xff));
     }
 
     void write_bytes(std::span<const std::byte> bytes) {
