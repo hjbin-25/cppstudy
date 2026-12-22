@@ -17,6 +17,7 @@
 #include <optional>
 
 inline constexpr std::size_t kHeaderSize = 4;
+inline constexpr std::size_t kMovePayloadSize = 8;
 inline constexpr std::size_t kMaxPayload = 1024;
 inline constexpr std::size_t kMaxChatText = 256;
 
@@ -52,7 +53,7 @@ inline bool is_known_type(std::uint16_t type) {
 }
 
 [[nodiscard]] inline std::vector<std::byte> encode(const MovePacket& mp) {
-    ByteWriter body(8);    // payload가 4 + 2 + 2
+    ByteWriter body(kMovePayloadSize);    // payload가 4 + 2 + 2
     body.write(mp.player_id.value());
     body.write(mp.x);
     body.write(mp.y);
