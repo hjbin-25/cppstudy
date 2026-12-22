@@ -15,12 +15,12 @@
 #include <string>
 #include <optional>
 
-const std::size_t kHeaderSize = 4;
-const std::size_t kMaxPayload = 1024;
-const std::size_t kMaxChatText = 256;
+inline constexpr std::size_t kHeaderSize = 4;
+inline constexpr std::size_t kMaxPayload = 1024;
+inline constexpr std::size_t kMaxChatText = 256;
 
-const std::uint16_t kTypeMove = 1;
-const std::uint16_t kTypeChat = 2;
+inline constexpr std::uint16_t kTypeMove = 1;
+inline constexpr std::uint16_t kTypeChat = 2;
 
 struct MovePacket {
     std::uint32_t player_id;
