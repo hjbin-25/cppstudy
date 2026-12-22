@@ -31,7 +31,7 @@ public:
 
     template <std::integral T>
         requires (!std::is_same_v<T, bool>)
-    std::optional<T> read() {
+    [[nodiscard]] std::optional<T> read() {
         constexpr std::size_t n = sizeof(T);
 
         if (remaining() < n)
@@ -47,7 +47,7 @@ public:
         return static_cast<T>(u);
     }
 
-    std::optional<std::string> read_string() {
+    [[nodiscard]] std::optional<std::string> read_string() {
         std::size_t start = pos_;
         std::optional<std::uint16_t> len = read<uint16_t>();
         if (!len.has_value())

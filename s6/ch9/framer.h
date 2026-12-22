@@ -47,7 +47,7 @@ public:
 
     // feed 후 next()가 nullopt가 될 때까지 꺼낸다
     // nullopt 이후 broken() 확인하기
-    std::optional<FrameView> next() {
+    [[nodiscard]] std::optional<FrameView> next() {
         if (broken_)
             return std::nullopt;
 

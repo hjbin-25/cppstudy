@@ -37,7 +37,7 @@ public:
         buf_.insert(buf_.end(), bytes.begin(), bytes.end());
     }
 
-    bool write_string(std::string_view s) {
+    [[nodiscard]] bool write_string(std::string_view s) {
         if (s.size() > 0xffff)
             return false;
 
@@ -59,7 +59,7 @@ public:
     }
 
     // 꺼내 가면 Writer 쪽 내용이 사라진다 (복사 후 삭제)
-    std::vector<std::byte> take() {
+    [[nodiscard]] std::vector<std::byte> take() {
         std::vector<std::byte> target = buf_;
         buf_.clear();
         return target;

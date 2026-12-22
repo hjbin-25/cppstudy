@@ -77,7 +77,7 @@ inline bool is_known_type(std::uint16_t type) {
 // 돌려주는 참조·span: X, optional로 감싸진 객체를 반환
 // 실패: 필드 하나라도 조회에 실패하거나 잔여 byte가 있을 경우
 // 왜: 실패하더라도 예외를 던지지 않고 조용히 실패를 알 수 있도록 optional로 감쌈
-inline std::optional<MovePacket> decode_move(std::span<const std::byte> payload) {
+[[nodiscard]] inline std::optional<MovePacket> decode_move(std::span<const std::byte> payload) {
     ByteReader reader(payload);
     std::optional<std::uint32_t> player_id = reader.read<std::uint32_t>();
     std::optional<std::int16_t> x = reader.read<std::int16_t>();
@@ -87,7 +87,7 @@ inline std::optional<MovePacket> decode_move(std::span<const std::byte> payload)
     return MovePacket{PlayerId{*player_id}, *x, *y};
 }
 
-inline std::optional<ChatPacket> decode_chat(std::span<const std::byte> payload) {
+[[nodiscard]] inline std::optional<ChatPacket> decode_chat(std::span<const std::byte> payload) {
     ByteReader reader(payload);
     std::optional<std::uint32_t> player_id = reader.read<std::uint32_t>();
     std::optional<std::string> text = reader.read_string();
