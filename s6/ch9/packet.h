@@ -39,7 +39,7 @@ inline bool is_known_type(std::uint16_t type) {
 
 // 돌려준 vector는 부르는 쪽이 소유
 // payload.size() <= kMaxPayload는 부르는 쪽에서 보장할 것
-inline std::vector<std::byte> make_frame(std::uint16_t type, std::span<const std::byte> payload) {
+[[nodiscard]] inline std::vector<std::byte> make_frame(std::uint16_t type, std::span<const std::byte> payload) {
     ByteWriter writer(kHeaderSize + payload.size());
     writer.write_u16(static_cast<std::uint16_t>(payload.size()));   // header
     writer.write_u16(type);                                         // type
@@ -47,7 +47,7 @@ inline std::vector<std::byte> make_frame(std::uint16_t type, std::span<const std
     return writer.take();
 }
 
-inline std::vector<std::byte> encode(const MovePacket& mp) {
+[[nodiscard]] inline std::vector<std::byte> encode(const MovePacket& mp) {
     ByteWriter body(8);    // payload가 4 + 2 + 2
     body.write_u32(mp.player_id);
     body.write_i16(mp.x);
@@ -55,13 +55,14 @@ inline std::vector<std::byte> encode(const MovePacket& mp) {
     return make_frame(kTypeMove, body.bytes());     // body가 살아있는 동안 make_frame에게 넘기고 이를 복사함
 }
 
-inline std::optional<std::vector<std::byte>> encode(const ChatPacket& cp) {
+[[nodiscard]] inline std::optional<std::vector<std::byte>> encode(const ChatPacket& cp) {
     if (cp.text.size() > kMaxChatText)
         return std::nullopt;
 
     ByteWriter body(6 + cp.text.size());     // player_id(4 bytes), write_string 내부에 문자열 길이(2 bytes)
     body.write_u32(cp.player_id);
-    body.write_string(cp.text);
+    if (!body.write_string(cp.text))
+        return std::nullopt;
     return make_frame(kTypeChat, body.bytes());     // body가 살아있는 동안 make_frame에게 넘기고 이를 복사함
 }
 

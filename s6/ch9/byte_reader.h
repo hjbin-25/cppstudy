@@ -6,7 +6,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <iostream>
 #include <optional>
 #include <span>
 #include <string>
@@ -14,7 +13,7 @@
 // 소유: X
 // 빌리는 것: 파라미터로 받은 데이터를 span으로 빌려씀
 // 소멸: 유효성을 떠나서 ByteReader가 소멸시 필드가 전부 따라 소멸됨
-// 돌려주는 참조·span: span이 참조하는 데이터가 소멸되거나, 재할당 되는 등의 구조적 문제가 있지 않아야 유효함
+// 돌려주는 참조·span: ByteReader가 쓰이는 동안 원본 데이터가 살아 있고 재할당되지 않아야 함
 //      해당 자료의 변경 사항을 실시간으로 추적하지는 못함
 // 실패: 읽으려 하는 byte 보다 남은 byte가 더 적을 경우 실패함
 // 왜: 읽기용이기 때문에 span의 내부가 const로 구성됨, span으로 불필요한 복사·이동을 없앰
@@ -34,7 +33,7 @@ public:
         if (remaining() < 1)
             return std::nullopt;
 
-        auto v = std::to_integer<std::uint8_t>(data_[pos_]);
+        std::uint8_t v = std::to_integer<std::uint8_t>(data_[pos_]);
         pos_ += 1;
         return v;
     }
@@ -43,8 +42,8 @@ public:
         if (remaining() < 2)
             return std::nullopt;
 
-        auto v = (std::to_integer<std::uint16_t>(data_[pos_]) << 8)
-            | std::to_integer<std::uint16_t>(data_[pos_ + 1]);
+        std::uint16_t v = static_cast<std::uint16_t>((std::to_integer<std::uint16_t>(data_[pos_]) << 8)
+            | std::to_integer<std::uint16_t>(data_[pos_ + 1]));
         pos_ += 2;
         return v;
     }
@@ -53,7 +52,7 @@ public:
         if (remaining() < 4)
             return std::nullopt;
 
-        auto v= (std::to_integer<std::uint32_t>(data_[pos_]) << 24)
+        std::uint32_t v= (std::to_integer<std::uint32_t>(data_[pos_]) << 24)
             | (std::to_integer<std::uint32_t>(data_[pos_ + 1]) << 16)
             | (std::to_integer<std::uint32_t>(data_[pos_ + 2]) << 8)
             | std::to_integer<std::uint32_t>(data_[pos_ + 3]);
@@ -65,8 +64,8 @@ public:
         if (remaining() < 2)
             return std::nullopt;
 
-        auto v = (std::to_integer<std::int16_t>(data_[pos_]) << 8)
-            | (std::to_integer<std::int16_t>(data_[pos_ + 1]));
+        std::int16_t v = static_cast<std::int16_t>((std::to_integer<std::int16_t>(data_[pos_]) << 8)
+            | std::to_integer<std::int16_t>(data_[pos_ + 1]));
         pos_ += 2;
         return v;
     }

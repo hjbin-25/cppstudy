@@ -11,7 +11,7 @@
 #include <vector>
 #include <utility>
 
-// std::vector<std::type> buf_ 소유
+// std::vector<std::byte> buf_ 소유
 // 빌리지 않음
 // 소멸하면 buf_도 소멸
 // bytes()는 take 전까지 유효, 이외에 재할당시 무효, 값이 바뀌는 걸 반영하지 못함
@@ -63,11 +63,12 @@ public:
 
     // buf_가 재할당, 소멸전까지 유효, 값이 바뀌면 반영 안 됨
     // 불필요한 복사, 이동 없이 참조만으로 값을 보기 위해서
+    // take() 이후 무효됨
     std::span<const std::byte> bytes() const {
         return buf_;
     }
 
-    // 이동
+    // 꺼내 가면 Writer 쪽 내용이 사라진다 (복사 후 삭제)
     std::vector<std::byte> take() {
         std::vector<std::byte> target = buf_;
         buf_.clear();
