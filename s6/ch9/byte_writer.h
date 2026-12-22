@@ -41,7 +41,7 @@ public:
         if (s.size() > 0xffff)
             return false;
 
-        write_u16(static_cast<std::uint16_t>(s.size()));
+        write(static_cast<std::uint16_t>(s.size()));
         for (char c : s)
             buf_.push_back(static_cast<std::byte>(c));
         return true;

@@ -54,8 +54,8 @@ public:
         std::span<const std::byte> remain = std::span<const std::byte>(buf_).subspan(read_pos_);
 
         ByteReader header(remain);
-        std::optional<std::uint16_t> len = header.read_u16();
-        std::optional<std::uint16_t> type = header.read_u16();
+        std::optional<std::uint16_t> len = header.read<uint16_t>();
+        std::optional<std::uint16_t> type = header.read<uint16_t>();
         if (!len || !type)
             return std::nullopt;
         if (*len > max_payload_) {

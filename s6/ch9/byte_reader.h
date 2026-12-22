@@ -49,7 +49,7 @@ public:
 
     std::optional<std::string> read_string() {
         std::size_t start = pos_;
-        std::optional<std::uint16_t> len = read_u16();
+        std::optional<std::uint16_t> len = read<uint16_t>();
         if (!len.has_value())
             return std::nullopt;
         if (remaining() < *len) {

@@ -6,6 +6,7 @@
 
 #include "ch9/byte_reader.h"
 #include "ch9/byte_writer.h"
+#include "ch8/strong_id.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -22,14 +23,17 @@ inline constexpr std::size_t kMaxChatText = 256;
 inline constexpr std::uint16_t kTypeMove = 1;
 inline constexpr std::uint16_t kTypeChat = 2;
 
+struct PlayerTag;
+using PlayerId = StrongId<PlayerTag>;
+
 struct MovePacket {
-    std::uint32_t player_id;
+    PlayerId player_id;
     std::int16_t x;
     std::int16_t y;
 };
 
 struct ChatPacket {
-    std::uint32_t player_id;
+    PlayerId player_id;
     std::string text;
 };
 
@@ -41,17 +45,17 @@ inline bool is_known_type(std::uint16_t type) {
 // payload.size() <= kMaxPayload는 부르는 쪽에서 보장할 것
 [[nodiscard]] inline std::vector<std::byte> make_frame(std::uint16_t type, std::span<const std::byte> payload) {
     ByteWriter writer(kHeaderSize + payload.size());
-    writer.write_u16(static_cast<std::uint16_t>(payload.size()));   // header
-    writer.write_u16(type);                                         // type
+    writer.write(static_cast<std::uint16_t>(payload.size()));   // header
+    writer.write(type);                                         // type
     writer.write_bytes(payload);                                    // payload
     return writer.take();
 }
 
 [[nodiscard]] inline std::vector<std::byte> encode(const MovePacket& mp) {
     ByteWriter body(8);    // payload가 4 + 2 + 2
-    body.write_u32(mp.player_id);
-    body.write_i16(mp.x);
-    body.write_i16(mp.y);
+    body.write(mp.player_id.value());
+    body.write(mp.x);
+    body.write(mp.y);
     return make_frame(kTypeMove, body.bytes());     // body가 살아있는 동안 make_frame에게 넘기고 이를 복사함
 }
 
@@ -60,7 +64,7 @@ inline bool is_known_type(std::uint16_t type) {
         return std::nullopt;
 
     ByteWriter body(6 + cp.text.size());     // player_id(4 bytes), write_string 내부에 문자열 길이(2 bytes)
-    body.write_u32(cp.player_id);
+    body.write(cp.player_id.value());
     if (!body.write_string(cp.text))
         return std::nullopt;
     return make_frame(kTypeChat, body.bytes());     // body가 살아있는 동안 make_frame에게 넘기고 이를 복사함
@@ -74,19 +78,19 @@ inline bool is_known_type(std::uint16_t type) {
 // 왜: 실패하더라도 예외를 던지지 않고 조용히 실패를 알 수 있도록 optional로 감쌈
 inline std::optional<MovePacket> decode_move(std::span<const std::byte> payload) {
     ByteReader reader(payload);
-    std::optional<std::uint32_t> player_id = reader.read_u32();
-    std::optional<std::int16_t> x = reader.read_i16();
-    std::optional<std::int16_t> y = reader.read_i16();
+    std::optional<std::uint32_t> player_id = reader.read<std::uint32_t>();
+    std::optional<std::int16_t> x = reader.read<std::int16_t>();
+    std::optional<std::int16_t> y = reader.read<std::int16_t>();
     if (!player_id || !x || !y || reader.remaining() != 0)
         return std::nullopt;
-    return MovePacket{*player_id, *x, *y};
+    return MovePacket{PlayerId{*player_id}, *x, *y};
 }
 
 inline std::optional<ChatPacket> decode_chat(std::span<const std::byte> payload) {
     ByteReader reader(payload);
-    std::optional<std::uint32_t> player_id = reader.read_u32();
+    std::optional<std::uint32_t> player_id = reader.read<std::uint32_t>();
     std::optional<std::string> text = reader.read_string();
     if (!player_id || !text || reader.remaining() != 0 || text->size() > kMaxChatText)
         return std::nullopt;
-    return ChatPacket{*player_id, std::move(*text)};
+    return ChatPacket{PlayerId{*player_id}, std::move(*text)};
 }
