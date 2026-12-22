@@ -17,7 +17,8 @@
 // 빌리지 않음
 // 소멸하면 buf_도 소멸
 // bytes()는 take 전까지 유효, 이외에 재할당시 무효, 값이 바뀌는 걸 반영하지 못함
-// 빅엔디언으로 설계
+// write_string이 0xffff를 넘으면 false
+// 빅엔디언으로 설계 및 template으로 여러 타입의 함수를 하나로 구성
 class ByteWriter {
 public:
     ByteWriter() = default;
@@ -31,7 +32,7 @@ public:
         using U = std::make_unsigned_t<T>;
         U u = static_cast<U>(v);
 
-        for (size_t i = sizeof(U); i > 0; --i)
+        for (std::size_t i = sizeof(U); i > 0; --i)
             buf_.push_back(static_cast<std::byte>((u >> ((i - 1) * 8)) & 0xff));
     }
 
@@ -55,7 +56,7 @@ public:
 
     // buf_가 재할당, 소멸전까지 유효, 값이 바뀌면 반영 안 됨
     // 불필요한 복사, 이동 없이 참조만으로 값을 보기 위해서
-    // take() 이후 무효됨
+    // take() 이후 사용 금지: clear()가 메모리를 풀지 않아 이전 바이트를 조용히 읽음
     std::span<const std::byte> bytes() const {
         return buf_;
     }

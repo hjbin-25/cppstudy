@@ -51,7 +51,7 @@ public:
 
     [[nodiscard]] std::optional<std::string> read_string() {
         std::size_t start = pos_;
-        std::optional<std::uint16_t> len = read<uint16_t>();
+        std::optional<std::uint16_t> len = read<std::uint16_t>();
         if (!len.has_value())
             return std::nullopt;
         if (remaining() < *len) {

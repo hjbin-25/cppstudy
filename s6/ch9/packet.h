@@ -52,7 +52,7 @@ inline bool is_known_type(std::uint16_t type) {
 }
 
 // 돌려준 vector는 부르는 쪽이 소유
-// payload.size() <= kMaxPayload는 부르는 쪽에서 보장할 것
+// payload.size() <= kMaxPayload. 부르는 쪽이 보장하고, 디버그 빌드에서 assert로 확인
 [[nodiscard]] inline std::vector<std::byte> make_frame(std::uint16_t type, std::span<const std::byte> payload) {
     assert(payload.size() <= kMaxPayload);
     ByteWriter writer(kHeaderSize + payload.size());
@@ -74,7 +74,7 @@ inline bool is_known_type(std::uint16_t type) {
     if (cp.text.size() > kMaxChatText)
         return std::nullopt;
 
-    ByteWriter body(6 + cp.text.size());     // player_id(4 bytes), write_string 내부에 문자열 길이(2 bytes)
+    ByteWriter body(sizeof(std::uint32_t) + sizeof(std::uint16_t) + cp.text.size());     // player_id(4 bytes), write_string 내부에 문자열 길이(2 bytes)
     body.write(cp.player_id.value());
     if (!body.write_string(cp.text))
         return std::nullopt;
