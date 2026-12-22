@@ -9,6 +9,8 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <concepts>
+#include <type_traits>
 
 // 소유: X
 // 빌리는 것: 파라미터로 받은 데이터를 span으로 빌려씀

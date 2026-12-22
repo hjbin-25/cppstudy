@@ -10,6 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cassert>
 #include <span>
 #include <vector>
 #include <utility>
@@ -17,7 +18,6 @@
 #include <optional>
 
 inline constexpr std::size_t kHeaderSize = 4;
-inline constexpr std::size_t kMovePayloadSize = 8;
 inline constexpr std::size_t kMaxPayload = 1024;
 inline constexpr std::size_t kMaxChatText = 256;
 
@@ -38,6 +38,15 @@ struct ChatPacket {
     std::string text;
 };
 
+inline constexpr std::size_t kMovePayloadSize =
+    sizeof(MovePacket::player_id) + sizeof(MovePacket::x) + sizeof(MovePacket::y);
+
+static_assert(kHeaderSize == sizeof(std::uint16_t) * 2);
+static_assert(kMovePayloadSize == 8);
+static_assert(sizeof(PlayerId) == sizeof(std::uint32_t));
+static_assert(kMaxPayload <= 0xffff, "길이 필드가 u16");
+static_assert(sizeof(std::uint32_t) + sizeof(std::uint16_t) + kMaxChatText <= kMaxPayload);
+
 inline bool is_known_type(std::uint16_t type) {
     return type == kTypeMove || type == kTypeChat;
 }
@@ -45,6 +54,7 @@ inline bool is_known_type(std::uint16_t type) {
 // 돌려준 vector는 부르는 쪽이 소유
 // payload.size() <= kMaxPayload는 부르는 쪽에서 보장할 것
 [[nodiscard]] inline std::vector<std::byte> make_frame(std::uint16_t type, std::span<const std::byte> payload) {
+    assert(payload.size() <= kMaxPayload);
     ByteWriter writer(kHeaderSize + payload.size());
     writer.write(static_cast<std::uint16_t>(payload.size()));   // header
     writer.write(type);                                         // type

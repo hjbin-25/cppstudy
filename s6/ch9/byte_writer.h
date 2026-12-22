@@ -10,6 +10,8 @@
 #include <string_view>
 #include <vector>
 #include <utility>
+#include <concepts>
+#include <type_traits>
 
 // std::vector<std::byte> buf_ 소유
 // 빌리지 않음
