@@ -22,7 +22,8 @@ target_include_directories(s7_ch2_ex1_text PUBLIC ch2/ex2_1/text/include)
 add_library(s7_ch2_ex1_game STATIC ch2/ex2_1/game/src/world.cpp
         ch4/assert_release.cpp
         ch4/assert_side_effect.cpp
-        ch4/bench.cpp)
+        ch4/bench.cpp
+        ch4/ex4_1_len_check.cpp)
 target_include_directories(s7_ch2_ex1_game
         PUBLIC ch2/ex2_1/game/include
         PRIVATE ch2/ex2_1/game/internal
@@ -52,5 +53,5 @@ add_executable(s7_ch4_assert_side_effect ch4/assert_side_effect.cpp)
 target_link_libraries(s7_ch4_assert_side_effect PRIVATE proto)
 add_executable(s7_ch4_bench ch4/bench.cpp)
 target_link_libraries(s7_ch4_bench PRIVATE proto)
-#add_executable(s7_ch4_ex1_len_check ch4/ex4_1_len_check.cpp)
-#target_link_libraries(s7_ch4_ex1_len_check PRIVATE proto)
+add_executable(s7_ch4_ex1_len_check ch4/ex4_1_len_check.cpp)
+target_link_libraries(s7_ch4_ex1_len_check PRIVATE proto)
